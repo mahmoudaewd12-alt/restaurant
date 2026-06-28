@@ -1,167 +1,277 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fahad Café | فهد كافيه - Ultra Luxury Modern Café</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600;700&family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>كنتاكي الذهبي | Golden Kentucky</title>
+  <link rel="stylesheet" href="style-4.css"/>
+  <!-- ==============================
+       أيقونات Font Awesome
+  ============================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- ==============================
+       خطوط Google Fonts (عربي + إنجليزي)
+  ============================== -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
 </head>
-<body class="lang-en">
+<body>
 
-    <div id="preloader">
-        <div class="preload-logo">FAHAD CAFÉ</div>
-        <div class="preload-bar">
-            <div class="preload-progress"></div>
+  <!-- ======== LOADER ======== -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <i class="fa-solid fa-drumstick-bite"></i>
+      </div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ======== NAVBAR ======== -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <!-- اللوجو -->
+      <div class="nav-logo">
+        <i class="fa-solid fa-drumstick-bite logo-icon"></i>
+        <!-- ==============================
+             مكان تغيير اسم المطعم
+        ============================== -->
+        <span class="logo-text-ar">كنتاكي الذهبي</span>
+        <span class="logo-text-en" style="display:none;">Golden Kentucky</span>
+      </div>
+
+      <!-- روابط التنقل -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+        <li><a href="#categories" data-ar="الأقسام" data-en="Menu">الأقسام</a></li>
+        <li><a href="#products" data-ar="المنتجات" data-en="Products">المنتجات</a></li>
+        <li><a href="#cart" data-ar="السلة" data-en="Cart">
+          السلة <span class="cart-badge" id="cartBadge">0</span>
+        </a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- زر تبديل اللغة -->
+        <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">
+          <i class="fa-solid fa-globe"></i>
+          <span id="langLabel">EN</span>
+        </button>
+        <!-- هامبرغر موبايل -->
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======== HERO BANNER ======== -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge" data-ar="🔥 العروض المحدودة" data-en="🔥 Limited Offers">🔥 العروض المحدودة</div>
+      <h1 class="hero-title">
+        <span class="hero-title-ar">طعم يسحرك<br/><em>في كل قضمة</em></span>
+        <span class="hero-title-en" style="display:none;">Taste That<br/><em>Captivates You</em></span>
+      </h1>
+      <p class="hero-sub" data-ar="دجاج مقرمش بتوابل سرية فريدة — مُعدّ بشغف يومياً" data-en="Crispy chicken with unique secret spices — crafted with passion daily">
+        دجاج مقرمش بتوابل سرية فريدة — مُعدّ بشغف يومياً
+      </p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary" data-ar="اطلب الآن" data-en="Order Now">
+          <i class="fa-solid fa-fire"></i> اطلب الآن
+        </a>
+        <a href="#categories" class="btn-outline" data-ar="تصفح القائمة" data-en="Browse Menu">
+          <i class="fa-solid fa-utensils"></i> تصفح القائمة
+        </a>
+      </div>
+      <!-- إحصائيات سريعة -->
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>+5K</strong>
+          <span data-ar="عميل سعيد" data-en="Happy Clients">عميل سعيد</span>
         </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>+30</strong>
+          <span data-ar="صنف لذيذ" data-en="Delicious Items">صنف لذيذ</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>4.9★</strong>
+          <span data-ar="تقييم العملاء" data-en="Customer Rating">تقييم العملاء</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ======== أقسام الأكل ======== -->
+  <section id="categories" class="categories-section reveal">
+    <div class="section-header">
+      <span class="section-tag" data-ar="قائمتنا" data-en="Our Menu">قائمتنا</span>
+      <h2 data-ar="تصفح الأقسام" data-en="Browse Categories">تصفح الأقسام</h2>
+    </div>
+    <div class="categories-grid" id="categoriesGrid">
+      <!-- تُملأ تلقائياً من JavaScript -->
+    </div>
+  </section>
+
+  <!-- ======== المنتجات ======== -->
+  <section id="products" class="products-section reveal">
+    <div class="section-header">
+      <span class="section-tag" data-ar="أشهى الأصناف" data-en="Best Selections">أشهى الأصناف</span>
+      <h2 data-ar="منتجاتنا" data-en="Our Products">منتجاتنا</h2>
     </div>
 
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">FAHAD <span>CAFÉ</span></a>
-            
-            <ul class="nav-links" id="navLinks">
-                <li class="nav-item" data-key="nav_home" onclick="scrollToSec('home')">Home</li>
-                <li class="nav-item" data-key="nav_menu" onclick="scrollToSec('menu')">Menu</li>
-                <li class="nav-item" data-key="nav_cart" onclick="scrollToSec('checkout')">Cart</li>
-                <li class="nav-item" data-key="nav_location" onclick="openMapLocation()">Location</li>
-                <li class="nav-item" data-key="nav_contact" onclick="scrollToSec('contact')">Contact</li>
-            </ul>
-
-            <div class="nav-actions">
-                <div class="cart-icon-btn" onclick="scrollToSec('checkout')">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span class="cart-count" id="cartCount">0</span>
-                </div>
-                <button class="lang-switch" id="langSwitchBtn" onclick="toggleLanguage()">العربية</button>
-                <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <span class="nav-item" data-key="nav_home" onclick="scrollToSec('home', true)">Home</span>
-        <span class="nav-item" data-key="nav_menu" onclick="scrollToSec('menu', true)">Menu</span>
-        <span class="nav-item" data-key="nav_cart" onclick="scrollToSec('checkout', true)">Cart</span>
-        <span class="nav-item" data-key="nav_location" onclick="openMapLocation()">Location</span>
-        <span class="nav-item" data-key="nav_contact" onclick="scrollToSec('contact', true)">Contact</span>
+    <!-- فلاتر الأقسام -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all" data-ar="الكل" data-en="All" onclick="filterProducts('all', this)">الكل</button>
     </div>
 
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content" id="heroContent">
-                    <p class="hero-subtitle" data-key="hero_sub">Welcome to Elite Gastronomy</p>
-                    <h1 class="hero-title" data-key="hero_title">Where Luxury Meets Coffee Craft</h1>
-                    <p class="hero-desc" data-key="hero_desc">Experience refined aromas and hand-selected luxury blends designed specifically for true connoisseurs of premium tastes.</p>
-                    <button class="btn-luxury" data-key="hero_btn" onclick="scrollToSec('menu')">Discover Menu</button>
-                </div>
-                <div class="hero-image-wrapper" id="heroImageWrapper">
-                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1200&auto=format&fit=crop" alt="Premium Luxury Cafe" class="hero-image">
-                </div>
-            </div>
+    <!-- loading spinner -->
+    <div class="products-loading" id="productsLoading">
+      <div class="spinner"></div>
+      <p data-ar="جاري تحميل المنتجات..." data-en="Loading products...">جاري تحميل المنتجات...</p>
+    </div>
+
+    <!-- شبكة المنتجات -->
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- رسالة خطأ -->
+    <div class="products-error" id="productsError" style="display:none;">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <p data-ar="تعذّر تحميل المنتجات. تأكد من ربط Google Sheets." data-en="Could not load products. Check Google Sheets connection.">
+        تعذّر تحميل المنتجات. تأكد من ربط Google Sheets.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======== السلة ======== -->
+  <section id="cart" class="cart-section reveal">
+    <div class="section-header">
+      <span class="section-tag" data-ar="سلة التسوق" data-en="Shopping Cart">سلة التسوق</span>
+      <h2 data-ar="طلبك" data-en="Your Order">طلبك</h2>
+    </div>
+
+    <div class="cart-wrapper">
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <p data-ar="السلة فارغة — أضف منتجاتك المفضلة!" data-en="Cart is empty — add your favorites!">
+            السلة فارغة — أضف منتجاتك المفضلة!
+          </p>
         </div>
-    </section>
+      </div>
 
-    <section class="categories-section" id="menu">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title" data-key="menu_title">Our Curated Menu</h2>
-                <div class="section-divider"></div>
-            </div>
-
-            <div class="categories-scroll" id="categoryFilters"></div>
-            <div class="products-grid" id="productsDisplay"></div>
+      <div class="cart-summary" id="cartSummary" style="display:none;">
+        <h3 data-ar="ملخص الطلب" data-en="Order Summary">ملخص الطلب</h3>
+        <div class="summary-row">
+          <span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span>
+          <strong id="cartSubtotal">0 ج.م</strong>
         </div>
-    </section>
-
-    <section class="cart-order-section" id="checkout">
-        <div class="container">
-            <div class="checkout-grid">
-                
-                <div class="luxury-box">
-                    <h3 class="box-title" data-key="cart_title">Your Selection</h3>
-                    <div id="cartItemsContainer"></div>
-                </div>
-
-                <div class="luxury-box">
-                    <h3 class="box-title" data-key="order_title">Guest Verification</h3>
-                    <form id="orderPipelineForm" onsubmit="executeOrderPipeline(event)">
-                        <div class="form-group">
-                            <label class="form-label" data-key="lbl_name">Full Name</label>
-                            <input type="text" id="custName" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-key="lbl_phone">Phone Number</label>
-                            <input type="tel" id="custPhone" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-key="lbl_address">Delivery Address / Table Number</label>
-                            <input type="text" id="custAddress" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-key="lbl_notes">Special Instructions / Notes</label>
-                            <textarea id="custNotes" class="form-input" rows="3"></textarea>
-                        </div>
-
-                        <div style="margin-top: 30px;">
-                            <div class="summary-row">
-                                <span data-key="sum_subtotal">Subtotal</span>
-                                <span id="summarySubtotal">0.00 EGP</span>
-                            </div>
-                            <div class="summary-row">
-                                <span data-key="sum_delivery">Luxury Premium Service</span>
-                                <span data-key="sum_free">Complimentary</span>
-                            </div>
-                            <div class="summary-row summary-total">
-                                <span data-key="sum_total">Total Aggregate</span>
-                                <span id="summaryTotal">0.00 EGP</span>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn-luxury" style="width: 100%; margin-top: 25px;" data-key="btn_confirm">Transmit via WhatsApp Secure</button>
-                    </form>
-                </div>
-
-            </div>
+        <div class="summary-row total">
+          <span data-ar="الإجمالي" data-en="Total">الإجمالي</span>
+          <strong id="cartTotal">0 ج.م</strong>
         </div>
-    </section>
+        <button class="btn-primary full-width" onclick="goToCheckout()" data-ar="متابعة الطلب ←" data-en="Proceed to Checkout →">
+          <i class="fa-solid fa-bag-shopping"></i> متابعة الطلب
+        </button>
+        <button class="btn-ghost full-width" onclick="clearCart()" data-ar="إفراغ السلة" data-en="Clear Cart">
+          <i class="fa-solid fa-trash"></i> إفراغ السلة
+        </button>
+      </div>
+    </div>
+  </section>
 
-    <footer class="footer" id="contact">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <div class="footer-logo">FAHAD CAFÉ</div>
-                    <p class="footer-desc" data-key="footer_desc">An uncompromising commitment to exceptional quality, premium ambiance, and world-class brewing craft.</p>
-                </div>
-                <div>
-                    <h4 class="footer-title" data-key="f_title_hours">Hours</h4>
-                    <p class="footer-info-text" data-key="f_hours">Open Daily: 08:00 AM — 02:00 AM</p>
-                </div>
-                <div>
-                    <h4 class="footer-title" data-key="f_title_contact">Contact</h4>
-                    <p class="footer-info-text" data-key="f_loc">المنصورة - المشاية</p>
-                    <p class="footer-info-text">Support Line: 01002805132</p>
-                    <div class="social-links">
-                        <a href="https://wa.me/201002805132" target="_blank" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
-                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="copyright">
-                © 2026 FAHAD CAFÉ | فهد كافيه. ALL RIGHTS RESERVED. LUXURY RETAIL ARCHITECTURE.
-            </div>
+  <!-- ======== صفحة Checkout (نموذج الطلب) ======== -->
+  <section id="checkout" class="checkout-section reveal" style="display:none;">
+    <div class="section-header">
+      <span class="section-tag" data-ar="تأكيد الطلب" data-en="Confirm Order">تأكيد الطلب</span>
+      <h2 data-ar="بيانات التوصيل" data-en="Delivery Details">بيانات التوصيل</h2>
+    </div>
+
+    <div class="checkout-wrapper">
+      <div class="checkout-form-card">
+        <div class="form-group">
+          <label data-ar="الاسم الكامل" data-en="Full Name"><i class="fa-solid fa-user"></i> الاسم الكامل</label>
+          <input type="text" id="custName" placeholder="أدخل اسمك الكامل" />
         </div>
-    </footer>
+        <div class="form-group">
+          <label data-ar="رقم الهاتف" data-en="Phone Number"><i class="fa-solid fa-phone"></i> رقم الهاتف</label>
+          <input type="tel" id="custPhone" placeholder="01XXXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label data-ar="العنوان" data-en="Address"><i class="fa-solid fa-location-dot"></i> العنوان</label>
+          <input type="text" id="custAddress" placeholder="الشارع، الحي، المدينة" />
+        </div>
+        <div class="form-group">
+          <label data-ar="ملاحظات إضافية" data-en="Notes"><i class="fa-solid fa-note-sticky"></i> ملاحظات إضافية</label>
+          <textarea id="custNotes" placeholder="أي تعليمات خاصة للمطعم..." rows="3"></textarea>
+        </div>
 
-    <script src="script.js"></script>
+        <div class="order-preview" id="orderPreview"></div>
+
+        <button class="btn-whatsapp full-width" onclick="sendWhatsApp()">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span data-ar="إرسال الطلب عبر واتساب" data-en="Send Order via WhatsApp">إرسال الطلب عبر واتساب</span>
+        </button>
+        <button class="btn-ghost full-width" onclick="backToCart()" data-ar="← العودة للسلة" data-en="← Back to Cart">
+          ← العودة للسلة
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== TOAST NOTIFICATION ======== -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <i class="fa-solid fa-drumstick-bite"></i>
+          <span data-ar="كنتاكي الذهبي" data-en="Golden Kentucky">كنتاكي الذهبي</span>
+        </div>
+        <p data-ar="أشهى دجاج مقرمش في المدينة — طازج يومياً بتوابل سرية لا تُقاوَم." data-en="The crispiest chicken in town — fresh daily with irresistible secret spices.">
+          أشهى دجاج مقرمش في المدينة — طازج يومياً بتوابل سرية لا تُقاوَم.
+        </p>
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <!-- ==============================
+               مكان تغيير رقم الواتساب في الفوتر
+          ============================== -->
+          <a href="https://wa.me/201002805132"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+        <ul>
+          <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+          <li><a href="#categories" data-ar="الأقسام" data-en="Menu">الأقسام</a></li>
+          <li><a href="#products" data-ar="المنتجات" data-en="Products">المنتجات</a></li>
+          <li><a href="#cart" data-ar="السلة" data-en="Cart">السلة</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h4>
+        <p><i class="fa-solid fa-phone"></i> 01002805132</p>
+        <p><i class="fa-solid fa-location-dot"></i> <span data-ar="القاهرة، مصر" data-en="Cairo, Egypt">القاهرة، مصر</span></p>
+        <p><i class="fa-solid fa-clock"></i> <span data-ar="يومياً: 10 ص — 2 ص" data-en="Daily: 10 AM — 2 AM">يومياً: 10 ص — 2 ص</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-ar="© 2025 كنتاكي الذهبي — جميع الحقوق محفوظة" data-en="© 2025 Golden Kentucky — All Rights Reserved">
+        © 2025 كنتاكي الذهبي — جميع الحقوق محفوظة
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
