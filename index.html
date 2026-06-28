@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahad Café | فهد كافيه - Ultra Luxury Modern Café</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600;700&family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="lang-en">
+
+    <div id="preloader">
+        <div class="preload-logo">FAHAD CAFÉ</div>
+        <div class="preload-bar">
+            <div class="preload-progress"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">FAHAD <span>CAFÉ</span></a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li class="nav-item" data-key="nav_home" onclick="scrollToSec('home')">Home</li>
+                <li class="nav-item" data-key="nav_menu" onclick="scrollToSec('menu')">Menu</li>
+                <li class="nav-item" data-key="nav_cart" onclick="scrollToSec('checkout')">Cart</li>
+                <li class="nav-item" data-key="nav_location" onclick="openMapLocation()">Location</li>
+                <li class="nav-item" data-key="nav_contact" onclick="scrollToSec('contact')">Contact</li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="cart-icon-btn" onclick="scrollToSec('checkout')">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <button class="lang-switch" id="langSwitchBtn" onclick="toggleLanguage()">العربية</button>
+                <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="nav-item" data-key="nav_home" onclick="scrollToSec('home', true)">Home</span>
+        <span class="nav-item" data-key="nav_menu" onclick="scrollToSec('menu', true)">Menu</span>
+        <span class="nav-item" data-key="nav_cart" onclick="scrollToSec('checkout', true)">Cart</span>
+        <span class="nav-item" data-key="nav_location" onclick="openMapLocation()">Location</span>
+        <span class="nav-item" data-key="nav_contact" onclick="scrollToSec('contact', true)">Contact</span>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content" id="heroContent">
+                    <p class="hero-subtitle" data-key="hero_sub">Welcome to Elite Gastronomy</p>
+                    <h1 class="hero-title" data-key="hero_title">Where Luxury Meets Coffee Craft</h1>
+                    <p class="hero-desc" data-key="hero_desc">Experience refined aromas and hand-selected luxury blends designed specifically for true connoisseurs of premium tastes.</p>
+                    <button class="btn-luxury" data-key="hero_btn" onclick="scrollToSec('menu')">Discover Menu</button>
+                </div>
+                <div class="hero-image-wrapper" id="heroImageWrapper">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1200&auto=format&fit=crop" alt="Premium Luxury Cafe" class="hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-key="menu_title">Our Curated Menu</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="categories-scroll" id="categoryFilters"></div>
+            <div class="products-grid" id="productsDisplay"></div>
+        </div>
+    </section>
+
+    <section class="cart-order-section" id="checkout">
+        <div class="container">
+            <div class="checkout-grid">
+                
+                <div class="luxury-box">
+                    <h3 class="box-title" data-key="cart_title">Your Selection</h3>
+                    <div id="cartItemsContainer"></div>
+                </div>
+
+                <div class="luxury-box">
+                    <h3 class="box-title" data-key="order_title">Guest Verification</h3>
+                    <form id="orderPipelineForm" onsubmit="executeOrderPipeline(event)">
+                        <div class="form-group">
+                            <label class="form-label" data-key="lbl_name">Full Name</label>
+                            <input type="text" id="custName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-key="lbl_phone">Phone Number</label>
+                            <input type="tel" id="custPhone" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-key="lbl_address">Delivery Address / Table Number</label>
+                            <input type="text" id="custAddress" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-key="lbl_notes">Special Instructions / Notes</label>
+                            <textarea id="custNotes" class="form-input" rows="3"></textarea>
+                        </div>
+
+                        <div style="margin-top: 30px;">
+                            <div class="summary-row">
+                                <span data-key="sum_subtotal">Subtotal</span>
+                                <span id="summarySubtotal">0.00 EGP</span>
+                            </div>
+                            <div class="summary-row">
+                                <span data-key="sum_delivery">Luxury Premium Service</span>
+                                <span data-key="sum_free">Complimentary</span>
+                            </div>
+                            <div class="summary-row summary-total">
+                                <span data-key="sum_total">Total Aggregate</span>
+                                <span id="summaryTotal">0.00 EGP</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-luxury" style="width: 100%; margin-top: 25px;" data-key="btn_confirm">Transmit via WhatsApp Secure</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">FAHAD CAFÉ</div>
+                    <p class="footer-desc" data-key="footer_desc">An uncompromising commitment to exceptional quality, premium ambiance, and world-class brewing craft.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title" data-key="f_title_hours">Hours</h4>
+                    <p class="footer-info-text" data-key="f_hours">Open Daily: 08:00 AM — 02:00 AM</p>
+                </div>
+                <div>
+                    <h4 class="footer-title" data-key="f_title_contact">Contact</h4>
+                    <p class="footer-info-text" data-key="f_loc">المنصورة - المشاية</p>
+                    <p class="footer-info-text">Support Line: 01002805132</p>
+                    <div class="social-links">
+                        <a href="https://wa.me/201002805132" target="_blank" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 FAHAD CAFÉ | فهد كافيه. ALL RIGHTS RESERVED. LUXURY RETAIL ARCHITECTURE.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
